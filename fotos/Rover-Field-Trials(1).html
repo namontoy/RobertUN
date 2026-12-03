@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rover Field Trials</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --page: #f2f5f0;
+    --card: #fdfdfc;
+    --ink: #1e2921;
+    --ink-2: #55635a;
+    --ink-3: #7d8a80;
+    --line: #dce2da;
+    --accent: #2e6b45;
+    --series: #2a78d6;
+    --series-2: #eb6834;
+    --band: rgba(42, 120, 214, 0.10);
+    --good-text: #006300;
+    --warn-text: #7a5200;
+    --good: #0ca30c;
+    --warn: #fab219;
+    --grid: #e1e0d9;
+    --baseline: #c3c2b7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #131714;
+      --card: #1c221d;
+      --ink: #e8ede7;
+      --ink-2: #a7b2a9;
+      --ink-3: #77827a;
+      --line: #2c332d;
+      --accent: #7dba92;
+      --series: #3987e5;
+      --series-2: #d95926;
+      --band: rgba(57, 135, 229, 0.14);
+      --good-text: #6fce6f;
+      --warn-text: #e8c46a;
+      --good: #0ca30c;
+      --warn: #fab219;
+      --grid: #2c2c2a;
+      --baseline: #383835;
+    }
+  }
+  :root[data-theme="dark"] {
+    --page: #131714;
+    --card: #1c221d;
+    --ink: #e8ede7;
+    --ink-2: #a7b2a9;
+    --ink-3: #77827a;
+    --line: #2c332d;
+    --accent: #7dba92;
+    --series: #3987e5;
+    --series-2: #d95926;
+    --band: rgba(57, 135, 229, 0.14);
+    --good-text: #6fce6f;
+    --warn-text: #e8c46a;
+    --good: #0ca30c;
+    --warn: #fab219;
+    --grid: #2c2c2a;
+    --baseline: #383835;
+  }
+  body {
+    background: var(--page); color: var(--ink);
+    font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16.5px; line-height: 1.62; margin: 0;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 48px 22px 80px; }
+  header.doc { border-bottom: 3px solid var(--accent); padding-bottom: 20px; margin-bottom: 20px; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+  }
+  h1 {
+    font-family: "Saira Condensed", "Arial Narrow", sans-serif;
+    font-size: 54px; font-weight: 700; line-height: 1.02; margin: 6px 0 10px; text-wrap: balance;
+  }
+  .lede { font-size: 18px; color: var(--ink-2); max-width: 64ch; margin: 0; }
+  h2 {
+    font-family: "Saira Condensed", "Arial Narrow", sans-serif;
+    font-size: 30px; font-weight: 700; margin: 46px 0 4px; text-wrap: balance;
+  }
+  h2 .tag {
+    display: block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 2px;
+  }
+  h3 {
+    font-family: "Saira Condensed", "Arial Narrow", sans-serif;
+    font-size: 21px; font-weight: 600; margin: 26px 0 4px;
+  }
+  p { margin: 10px 0; max-width: 68ch; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 24px 0 4px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px 12px; }
+  .tile .v {
+    font-family: "Saira Condensed", "Arial Narrow", sans-serif;
+    font-size: 34px; font-weight: 700; line-height: 1;
+  }
+  .tile .v small { font-size: 19px; font-weight: 600; color: var(--ink-2); }
+  .tile .k {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase;
+    color: var(--ink-2); margin-top: 6px;
+  }
+  figure { margin: 22px 0; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 18px 18px 10px; }
+  figure svg { max-width: 100%; height: auto; display: block; margin: 0 auto; color: var(--ink); }
+  figcaption {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; color: var(--ink-2); margin-top: 10px; line-height: 1.5;
+  }
+  .tablewrap { overflow-x: auto; margin: 14px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th {
+    text-align: left; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-2); border-bottom: 2px solid var(--line); padding: 6px 14px 6px 0;
+  }
+  td { border-bottom: 1px solid var(--line); padding: 8px 14px 8px 0; vertical-align: top; }
+  td.num, th.num { text-align: right; padding-right: 22px; font-variant-numeric: tabular-nums;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
+  tr:last-child td { border-bottom: none; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em;
+    padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line);
+  }
+  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .chip.pass { color: var(--good-text); } .chip.pass::before { background: var(--good); }
+  .chip.open { color: var(--warn-text); } .chip.open::before { background: var(--warn); }
+  .callout {
+    background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: 4px; padding: 12px 18px; margin: 18px 0; max-width: 66ch;
+  }
+  ul { max-width: 66ch; padding-left: 22px; }
+  li { margin: 6px 0; }
+  .footnote { color: var(--ink-3); font-size: 13.5px; max-width: 68ch; }
+</style>
+
+<div class="wrap">
+<header class="doc">
+  <div class="eyebrow">Autonomous Rover Project · Test Report</div>
+  <h1>Rover Field Trials</h1>
+  <p class="lede">Two outdoor test sessions, August 2026. Before the rover gets wheels, its
+  entire perception system — a stereo depth camera and an NVIDIA Jetson computer — was pushed
+  around the real world on a cart to answer one question: does the technology hold up outside
+  the lab?</p>
+</header>
+
+<p>The rover under development navigates by <b>vision alone</b>: a Stereolabs ZED&nbsp;2i stereo
+camera provides depth perception, obstacle detection, people tracking, and — critically —
+<b>visual-inertial odometry (VIO)</b>: the machine estimates its own position purely by watching
+the world move past its two eyes, with no GPS and no wheel sensors. Every design decision
+downstream (navigation, safety distances, what terrain it may attempt) depends on how well
+these systems perform on real ground, in real sunlight.</p>
+<p><b>Method.</b> Each test is a scripted recording: the camera captures raw stereo video and
+inertial data to a file while an operator walks a defined pattern. Analysis happens afterwards,
+by replaying the recordings through the perception software — so every number below is
+reproducible from the archived footage, and new algorithms can be re-scored against the same
+ground truth at any time.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="v">2</div><div class="k">field sessions</div></div>
+  <div class="tile"><div class="v">~36</div><div class="k">recorded test runs</div></div>
+  <div class="tile"><div class="v">100<small>%</small></div><div class="k">position tracking uptime</div></div>
+  <div class="tile"><div class="v">0</div><div class="k">dropped frames in clean runs</div></div>
+</div>
+
+<!-- ================= DAY 1 ================= -->
+<h2><span class="tag">Session 1 · 22 August 2026 · camera on a push cart</span>
+First contact with the outdoors</h2>
+
+<p><b>Objectives:</b> establish whether the core sensors survive outdoor conditions at all.
+Specifically: (1) a first measurement of VIO position drift indoors vs outdoors, (2) depth
+quality under direct sun — the classic failure mode of stereo cameras, (3) depth stability
+under vibration on rough ground, (4) whether the built-in people detector works at outdoor
+distances, and (5) collecting footage of different surfaces for future terrain classification.</p>
+
+<h3>Position drift — first numbers</h3>
+<p>The operator pushed the cart in closed loops, returning to the exact start mark; the gap
+between the estimated end position and the known start <em>is</em> the accumulated drift.
+Indoors: <b>1.6%</b> of distance travelled. Outdoors: <b>3.3% and 5.5%</b> on two loops —
+usable, but both runs were accidentally cut short by a session-handling bug (fixed for
+session 2), so the outdoor numbers were held as provisional.</p>
+
+<h3>Sunlight — the feared failure that didn't happen</h3>
+<div class="tablewrap"><table>
+  <tr><th>condition</th><th class="num">valid depth</th><th>reading</th></tr>
+  <tr><td>Sun behind the camera</td><td class="num">99.8%</td><td>essentially perfect</td></tr>
+  <tr><td>Shade / overcast</td><td class="num">98.6%</td><td>essentially perfect</td></tr>
+  <tr><td>Camera facing the sun</td><td class="num">95.5%</td><td>holes confined to sky and glare — <b>not the ground</b></td></tr>
+</table></div>
+<p>Facing the sun, the missing 4.5% of depth sits in the sky and backlit foliage — regions the
+rover never needs for obstacle avoidance. Depth on the ground plane stayed solid in every
+lighting condition. <b>Sunlight was downgraded from "project risk" to "non-issue."</b></p>
+
+<h3>Vibration, detection, terrain</h3>
+<ul>
+  <li><b>Rough ground:</b> depth stayed 93.8% valid, but individual readings jitter by
+      ±3.7&nbsp;cm — a number that now sets the tolerance in the obstacle-stop logic.</li>
+  <li><b>People detection:</b> works outdoors from 1.2 to 17.3 m with 70–92% confidence.
+      Weakness found: while the camera <em>moves</em>, the tracker frequently re-labels the same
+      person (~66 identity switches per minute) — acceptable for "obstacle ahead," poor for
+      "follow that person." A model comparison picked the highest-accuracy detector variant,
+      which produced measurably fewer identity switches and less junk.</li>
+  <li><b>Terrain footage:</b> pavement, grass and gravel recorded; an off-the-shelf terrain
+      segmentation network read the approach corridor correctly on all seven runs — promising
+      for a future "is this surface drivable" layer.</li>
+</ul>
+
+<!-- ================= DAY 2 ================= -->
+<h2><span class="tag">Session 2 · 24 August 2026 · second operator</span>
+From first numbers to statistics</h2>
+
+<p><b>Objectives:</b> close session 1's gaps with discipline. (1) Turn the provisional drift
+figure into a <em>distribution</em>: five uninterrupted loops over the same outdoor circuit.
+(2) Measure drift against tape-measured straight lines. (3) Run the never-completed battery
+thermal test. (4) Record a person approaching the camera for detection validation. (5) More
+terrain footage, and (6) measure how tall <em>real ground</em> looks to the depth camera —
+the number the safety system's ground filter is built on. 19 runs were recorded; every
+aborted attempt was immediately re-recorded in the field.</p>
+
+<h3>The drift series — the headline result</h3>
+<figure>
+  <svg viewBox="0 0 640 240" role="img"
+       aria-label="Bar chart of position drift for five consecutive outdoor loops: 6.3, 4.8, 6.3, 3.8 and 3.6 percent, shown against session 1's provisional range of 3.3 to 5.5 percent.">
+    <g stroke="var(--grid)" stroke-width="1">
+      <line x1="52" y1="210" x2="620" y2="210"></line>
+      <line x1="52" y1="162.5" x2="620" y2="162.5"></line>
+      <line x1="52" y1="115" x2="620" y2="115"></line>
+      <line x1="52" y1="67.5" x2="620" y2="67.5"></line>
+      <line x1="52" y1="20" x2="620" y2="20"></line>
+    </g>
+    <g fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="end">
+      <text x="44" y="214">0</text><text x="44" y="166.5">2</text>
+      <text x="44" y="119">4</text><text x="44" y="71.5">6</text><text x="44" y="24">8%</text>
+    </g>
+    <rect x="52" y="79.4" width="568" height="52.2" fill="var(--band)"></rect>
+    <text x="614" y="92" fill="var(--ink-3)" font-family="IBM Plex Mono, monospace" font-size="10.5" text-anchor="end">session 1 · 3.3–5.5%</text>
+    <g><title>Loop 1 — 6.3% (9.7 m over 154 m)</title>
+      <rect x="84" y="60.4" width="64" height="149.6" rx="4" fill="var(--series)"></rect>
+      <text x="116" y="50" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" text-anchor="middle">6.3</text>
+      <text x="116" y="228" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">loop 1</text></g>
+    <g><title>Loop 2 — 4.8% (7.3 m over 155 m)</title>
+      <rect x="196" y="96" width="64" height="114" rx="4" fill="var(--series)"></rect>
+      <text x="228" y="85.6" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" text-anchor="middle">4.8</text>
+      <text x="228" y="228" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">loop 2</text></g>
+    <g><title>Loop 3 — 6.3% (9.6 m over 153 m)</title>
+      <rect x="308" y="60.4" width="64" height="149.6" rx="4" fill="var(--series)"></rect>
+      <text x="340" y="50" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" text-anchor="middle">6.3</text>
+      <text x="340" y="228" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">loop 3</text></g>
+    <g><title>Loop 4 — 3.8% (5.8 m over 155 m)</title>
+      <rect x="420" y="119.75" width="64" height="90.25" rx="4" fill="var(--series)"></rect>
+      <text x="452" y="109.4" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" text-anchor="middle">3.8</text>
+      <text x="452" y="228" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">loop 4</text></g>
+    <g><title>Loop 5 — 3.6% (5.6 m over 154 m)</title>
+      <rect x="532" y="124.5" width="64" height="85.5" rx="4" fill="var(--series)"></rect>
+      <text x="564" y="114.1" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" text-anchor="middle">3.6</text>
+      <text x="564" y="228" fill="var(--ink-2)" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">loop 5</text></g>
+    <line x1="52" y1="210" x2="620" y2="210" stroke="var(--baseline)" stroke-width="1.5"></line>
+  </svg>
+  <figcaption>Position drift, five consecutive ~154 m outdoor loops (loop-closure error as %
+  of distance travelled). Shaded band: session 1's provisional range. Mean ≈ 5%; position
+  tracking never dropped out.</figcaption>
+</figure>
+<p>Five loops over the same ~154 m circuit closed at <b>3.6–6.3% (mean ≈ 5%)</b> — outdoor
+drift is now a measured distribution, not an anecdote, and it brackets session 1's provisional
+numbers. The indoor control loop repeated at <b>1.9%</b> (session 1: 1.6%). Practical meaning:
+navigating to a target 10 m away, the rover's self-estimated position is off by roughly half a
+meter — well inside what its continuously-replanning navigation absorbs.</p>
+
+<h3>Straight lines, thermals, ground truth</h3>
+<div class="tablewrap"><table>
+  <tr><th>test</th><th>result</th><th>status</th></tr>
+  <tr><td>Tape-measured straights (10 m, 20 m, out-and-back)</td>
+      <td>Return-to-start error <b>under 1 m over 36 m walked</b> (2.1–3.1%) — the tightest VIO
+      result of both sessions. Absolute scale vs tape stays open: the two runs disagreed in
+      opposite directions (±9%), pointing at loose turnarounds rather than the sensor.</td>
+      <td><span class="chip pass">measured</span></td></tr>
+  <tr><td>Battery thermal soak (10 min, outdoors)</td>
+      <td>Computer temperature 54 → 63 °C while recording — comfortable margin, no throttling.</td>
+      <td><span class="chip pass">pass</span></td></tr>
+  <tr><td>Ground height as the camera sees it</td>
+      <td>Across 40 sampled frames per run: <b>99% of grass returns sit below 3.3 cm</b>;
+      pavement below 0.7 cm. The safety system ignores returns under 10 cm when hunting
+      obstacles — that threshold, previously an educated guess, now stands
+      <b>validated with 3× margin</b>: real grass will not read as a phantom obstacle.</td>
+      <td><span class="chip pass">validated</span></td></tr>
+  <tr><td>Person-approach detection (2 recordings)</td>
+      <td>Detection from <b>~15 m</b>, high confidence, distance falling smoothly through the
+      approach. With a <em>static</em> camera the identity-switching problem nearly vanished
+      (3–6 track IDs per run — and review of the annotated footage showed most of those were
+      real bystanders, not tracker errors). Long-range distance jitter at 15 m is expected
+      stereo physics; accuracy is centimeters at the close ranges where safety operates.</td>
+      <td><span class="chip pass">validated by review</span></td></tr>
+  <tr><td>Rough-ground stress run</td>
+      <td>90 s over the bumpiest available surface, 74 m — position tracking never dropped.</td>
+      <td><span class="chip pass">pass</span></td></tr>
+</table></div>
+
+<!-- ================= verdicts ================= -->
+<h2><span class="tag">Both sessions together</span> What the field said</h2>
+<div class="tablewrap"><table>
+  <tr><th>question taken to the field</th><th>answer</th></tr>
+  <tr><td>Does vision-only positioning work outdoors?</td>
+      <td><b>Yes.</b> ~5% drift on rough outdoor loops, ~2% indoors and on straights, with
+      100% tracking uptime across every run of both sessions.</td></tr>
+  <tr><td>Does sunlight break depth perception?</td>
+      <td><b>No.</b> ≥95% valid depth even facing the sun; losses confined to sky.</td></tr>
+  <tr><td>Does vibration break depth perception?</td>
+      <td><b>No</b> — but it adds ±3.7 cm of noise, now budgeted for in obstacle thresholds.</td></tr>
+  <tr><td>Can it detect and track people outdoors?</td>
+      <td><b>Yes</b>, from ~15 m. Identity stability is good from a static camera and the
+      remaining weak point (re-labeling while moving) is quantified and tracked.</td></tr>
+  <tr><td>Will real ground trigger false obstacle stops?</td>
+      <td><b>No.</b> Grass and pavement returns sit 3–14× below the safety filter's floor.</td></tr>
+  <tr><td>Do electronics survive outdoor battery operation?</td>
+      <td><b>Yes</b> at recording load, with ~30 °C of thermal headroom.</td></tr>
+</table></div>
+
+<div class="callout">
+  <p style="margin:0"><b>Bottom line:</b> every core perception capability the rover's design
+  assumes — self-positioning, depth in sunlight, obstacle sensing over real ground, people
+  tracking — has now been demonstrated on real terrain and quantified from reproducible
+  recordings. The remaining open items are refinements (absolute scale calibration, tracker
+  identity stability while moving), not blockers. The perception system is ready for a
+  chassis.</p>
+</div>
+
+<p class="footnote">Instrumentation: Stereolabs ZED 2i stereo camera (neural depth mode) on an
+NVIDIA Jetson Orin Nano; all runs recorded as raw stereo + inertial streams and analyzed
+offline by replay. Session 1 recorded from a push cart; session 2 hand-carried by a second
+operator. Test patterns: closed loops and tape-measured straights for drift, fixed-duration
+captures for lighting, vibration, terrain and detection.</p>
+</div>
+
+</html>

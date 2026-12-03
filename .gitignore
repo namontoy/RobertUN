@@ -98,3 +98,6 @@ firmware/projects/Testing_F446RE_VScode/
 \#auto_saved_files\#
 *-backups/
 fp-info-cache
+
+# docs/ is private: kept only on the development machine, never pushed.
+docs/
